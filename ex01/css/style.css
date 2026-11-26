@@ -1,0 +1,48 @@
+
+        body{
+            /* Căn giữa bằng flexbox*/
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .khung-tho{
+            /* rộng: 640px */
+            width: 640px;
+            text-align: center;
+            background-color: #FFFDE7;
+            border: 1px solid #9E9E9E;
+            padding: 24px;
+        }
+
+        h1{
+            color: #D40000;
+            background-color: #ffd9e6;
+            font-size: 26px;
+            padding: 6px 0;
+            margin: 0 0 20px;
+            text-align: center;
+        }
+
+        p{
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .kho-xanh{
+            color: #0033CC;
+
+        }
+
+        .kho-do{
+            color: #D40000;
+        }
+
+        hr{
+            width: 55%;
+            border-top: 1px solid #0033CC;
+        }
+    
