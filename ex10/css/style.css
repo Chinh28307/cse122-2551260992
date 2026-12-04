@@ -1,0 +1,131 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.the-form{
+    width: 660px;
+    max-width: 100%;
+    background-color: #fff;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+header{
+    background-color: #0f766e;
+    color: #fff;
+    padding: 20px 26px;
+    line-height: 1.5;
+}
+
+h1{
+    font-size: 26px;
+}
+
+.mo-ta{
+    font-size: 14px;
+    color: #e2e0e0;
+}
+
+form{
+    padding: 24px 26px;
+}
+
+.dong-2-cot{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 16px;
+}
+
+.dong-2-cot .nhom-nhap:first-child input{
+    width: calc(100% + 12px);
+}
+
+.nhom-nhap{
+    margin-bottom: 16px;
+}
+
+.dong-2-cot .nhom-nhap{
+    margin-bottom: 0;
+}
+
+label{
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.nhom-nhap input,
+.nhom-nhap select,
+.nhom-nhap textarea{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.check{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0;
+}
+
+.check input[type="checkbox"] {
+    flex: 1;
+    height: 14px;
+    margin-right: -20px;
+}
+
+.check label {
+    margin-bottom: 0;
+    width: 150px;
+    font-weight: 400;
+    margin-right: 20px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.nhom-nut {
+    display: flex;
+    gap: 12px;
+}
+
+.nhom-nut button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    background-color: #0f766e;
+    color: #fff;
+    font-weight: 500;
+}
+
+button[type="reset"] {
+    background-color: #e2e8f0;
+    color: #333;
+    font-weight: 500;
+}
