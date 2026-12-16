@@ -68,6 +68,7 @@ body {
         }
 
         .anh-noi {
+            float: none;
             display: block;
             margin: 0 auto 16px;
         }
