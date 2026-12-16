@@ -75,3 +75,14 @@ body {
         }
  
     }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --vang-sang: #75601f;
+        --vang-dam: #514318;
+        --nen-trang: #171714;
+        --mau-chu: #f2ecdc;
+        --vien-anh: rgba(255, 255, 255, 0.65);
+        --bong-chu: rgba(0, 0, 0, 0.7);
+    }
+}
