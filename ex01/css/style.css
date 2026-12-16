@@ -1,48 +1,106 @@
+:root {
+    color-scheme: light;
+    --nen: #f5f1e8;
+    --giay: #fffdf8;
+    --chu: #3d342d;
+    --chu-phu: #76685d;
+    --xanh: #315d68;
+    --do: #a34d45;
+    --vien: #e6dccd;
+}
 
-        body{
-            /* Căn giữa bằng flexbox*/
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .khung-tho{
-            /* rộng: 640px */
-            width: 640px;
-            text-align: center;
-            background-color: #FFFDE7;
-            border: 1px solid #9E9E9E;
-            padding: 24px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        h1{
-            color: #D40000;
-            background-color: #ffd9e6;
-            font-size: 26px;
-            padding: 6px 0;
-            margin: 0 0 20px;
-            text-align: center;
-        }
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--nen);
+    color: var(--chu);
+    font-family: Georgia, "Times New Roman", serif;
+}
 
-        p{
-            line-height: 1.7;
-            font-style: italic;
-            margin-bottom: 20px;
-            text-align: center;
-        }
+.dau-trang,
+.chan-trang {
+    color: var(--chu-phu);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
 
-        .kho-xanh{
-            color: #0033CC;
+.dau-trang p,
+.chan-trang p {
+    margin: 0;
+}
 
-        }
+main {
+    width: min(100%, 42rem);
+    margin: 1rem 0;
+}
 
-        .kho-do{
-            color: #D40000;
-        }
+.khung-tho {
+    padding: clamp(1.5rem, 6vw, 3.5rem);
+    border: 1px solid var(--vien);
+    border-radius: 0.75rem;
+    background: var(--giay);
+    box-shadow: 0 1rem 3rem rgb(61 52 45 / 8%);
+    text-align: center;
+}
 
-        hr{
-            width: 55%;
-            border-top: 1px solid #0033CC;
-        }
-    
+.dau-bai-tho {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    margin: 0;
+    color: var(--do);
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mo-ta {
+    margin: 0.65rem 0 0;
+    color: var(--chu-phu);
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.kho-tho p {
+    margin: 1.5rem 0;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    line-height: 1.9;
+}
+
+.kho-xanh {
+    color: var(--xanh);
+}
+
+.kho-do {
+    color: var(--do);
+}
+
+hr {
+    width: 3rem;
+    margin: 1.5rem auto;
+    border: 0;
+    border-top: 1px solid var(--vien);
+}
+
+@media (max-width: 30rem) {
+    body {
+        padding: 1rem;
+    }
+
+    .khung-tho {
+        padding: 1.5rem 1rem;
+    }
+}
