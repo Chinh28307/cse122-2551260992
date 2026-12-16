@@ -35,6 +35,7 @@ main {
 }
 
 .banner {
+    display: flow-root;
     width: 100%;
     padding: 28px 36px;
     background: linear-gradient(160deg, var(--vang), var(--vang-dam));
