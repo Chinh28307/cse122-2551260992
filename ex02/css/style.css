@@ -49,6 +49,20 @@ body {
         border-radius: 4px;
     }
 
+    .anh-noi img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .anh-noi figcaption {
+        padding: 6px 4px 2px;
+        color: var(--trang);
+        font-size: 0.85rem;
+        font-style: italic;
+        text-align: center;
+    }
+
     @media (max-width: 600px) {
         .banner {
             padding: 20px;
