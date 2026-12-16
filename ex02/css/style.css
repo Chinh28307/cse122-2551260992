@@ -28,7 +28,8 @@ body {
     }
 
     h1 {
-        font-size: 26px;
+        font-size: 32px;
+        letter-spacing: 0.5px;
         text-align: center;
         text-shadow: 1px 1px 3px var(--bong-chu);
     }
