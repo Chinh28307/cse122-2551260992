@@ -84,3 +84,24 @@ tbody tr:nth-child(odd) {
 tbody tr:nth-child(even) {
   background-color: var(--row-alt);
 }
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 16px;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+
+  .bo-cuc {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  img {
+    width: 180px;
+    margin: 0 auto;
+  }
+}
