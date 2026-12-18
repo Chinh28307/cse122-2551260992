@@ -1,53 +1,108 @@
-body{
-    margin: 30px auto;
-    padding: 0 20px;
-    max-width: 750px;
-    font-family: 'Times New Roman', Times, serif;
+:root {
+  --bg-color: #ffffff;
+  --text-color: #111111;
+  --heading-text: #111111;
+  --primary-color: #c2185b;
+  --section-bg: #ffc0cb;
+  --link-color: #0000ee;
 }
 
-h1{
-    color: #c2185b;
-    font-size: 26px;
-    text-align: center;
-    margin: 0 0 22px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #141414;
+    --text-color: #f1f1f1;
+    --heading-text: #fce4ec;
+    --primary-color: #f48fb1;
+    --section-bg: #6b2140;
+    --link-color: #8ab4f8;
+  }
 }
 
-.bo-cuc-2-cot{
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 24px;
-}
-img{
-    width: 100%;
-    height: 300px;
-    display: block;
-    margin-top: 10px;
+* {
+  box-sizing: border-box;
 }
 
-.nhan-muc{
-    background-color: #ffc0cb;
-    display: inline-block;
-    padding: 4px 10px;
-    font-size: 16px;
+body {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 0 20px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Times New Roman", Times, serif;
 }
 
-ul{
-    margin-top: 4px;
-    margin-bottom: 18px;
+h1 {
+  margin: 0 0 22px;
+  color: var(--primary-color);
+  font-size: 26px;
+  text-align: center;
 }
 
-.ds-vuong{
-    line-height: 1.9;
-    list-style-type: square;
+.two-column-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-.ds-tron{
-    line-height: 1.9;
-    list-style-type: circle;
+.rose-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  margin-top: 10px;
+  object-fit: contain;
 }
 
-.ban-quyen{
-    color: #0000EE;
-    text-decoration:underline;
-    text-align: center;
+.section-heading {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  background-color: var(--section-bg);
+  color: var(--heading-text);
+  font-size: 16px;
+}
+
+ul {
+  margin: 4px 0 18px;
+  padding-left: 24px;
+}
+
+.list-square {
+  line-height: 1.9;
+  list-style-type: square;
+}
+
+.list-circle {
+  line-height: 1.9;
+  list-style-type: circle;
+}
+
+.copyright p {
+  margin: 8px 0 0;
+  color: var(--link-color);
+  text-align: center;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 16px auto;
+    padding: 0 16px;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+
+  .two-column-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .rose-image {
+    max-width: 220px;
+    margin: 0 auto;
+  }
 }
