@@ -1,10 +1,11 @@
-# Da Nang - Livable City (ex04)
+# Bài 04: Đà Nẵng – Thành phố đáng sống
 
-## Description
+## Giới thiệu
 
-A static HTML5 and CSS3 web page introducing Da Nang, Vietnam, highlighting the Han River, Dragon Bridge, Ba Na Hills, Son Tra Peninsula, and Central Vietnam cuisine. The page uses semantic HTML5 tags, CSS custom properties, Flexbox, drop-cap typography, and a responsive layout for smaller screens.
+Trang web tĩnh được xây dựng bằng HTML5 và CSS3 nhằm giới thiệu thành phố Đà Nẵng bên bờ sông Hàn, nổi bật với Cầu Rồng, Cầu Sông Hàn, Bà Nà Hills, bán đảo Sơn Trà và ẩm thực miền Trung.
+Trang sử dụng thẻ ngữ nghĩa HTML5 (`<main>`, `<article>`, `<header>`), biến màu CSS (`:root`), Flexbox cho dải băng tiêu đề phụ, hiệu ứng chữ cái đầu rơi màu đỏ (`p::first-letter`) và bố cục responsive cho màn hình nhỏ (`@media (max-width: 600px)`).
 
-## Folder Structure
+## Cấu trúc thư mục
 
 ```text
 ex04/
@@ -16,32 +17,32 @@ ex04/
     └── da-nang.jpg
 ```
 
-## Installation
+## Cài đặt
 
-1. Clone the repository:
+1. Tải (clone) kho mã nguồn về máy:
    ```bash
    git clone [https://github.com/Chinh28307/cse122-2551260992.git](https://github.com/Chinh28307/cse122-2551260992.git)
    ```
-2. Navigate to the `ex04` folder:
+2. Di chuyển vào thư mục bài tập `ex04`:
    ```bash
    cd cse122-2551260992/ex04
    ```
-3. Make sure the image file `da-nang.jpg` is placed inside `ex04/images/`.
+3. Đảm bảo tệp ảnh `da-nang.jpg` nằm đúng trong thư mục `ex04/images/`.
 
-## Usage
+## Hướng dẫn sử dụng
 
-1. Open `ex04/index.html` directly in a web browser, or run it with the Live Server extension in VS Code.
-2. Resize the browser window below `600px` to check the responsive mobile layout.
+1. Mở trực tiếp tệp `ex04/index.html` bằng trình duyệt, hoặc chạy bằng tiện ích Live Server trong VS Code.
+2. Thu hẹp cửa sổ trình duyệt xuống dưới `600px` để kiểm tra giao diện responsive trên màn hình nhỏ.
 
-## Screenshot
+## Ảnh chụp màn hình
 
-Screenshot will be added later (capture the rendered page, save it as `ex04/images/demo.png`, and embed it here).
+Ảnh chụp màn hình demo sẽ được tự bổ sung sau (chụp giao diện trang web, lưu thành `ex04/images/demo.png` rồi chèn vào mục này).
 
-## Author / Contact
+## Tác giả / Liên hệ
 
-- Name: Vu Ngoc Chinh
-- Class: 67TTNT1
-- Student ID: 2551260992
-- University: Thuyloi University
+- Họ tên: Vũ Ngọc Chinh
+- Lớp: 67TTNT1
+- MSSV: 2551260992
+- Trường: Trường Đại học Thủy Lợi
 - GitHub: https://github.com/Chinh28307
 - Repository: https://github.com/Chinh28307/cse122-2551260992
