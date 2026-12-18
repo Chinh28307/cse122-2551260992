@@ -1,4 +1,10 @@
-   body {
+:root {
+    --xanh-dam: #0b3d5c;
+    --xanh-nhat: #7ec8e3;
+    --xanh-bien: #0a5c8a;
+}
+
+body {
             margin: 0;
             min-height: 100vh;
             background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
