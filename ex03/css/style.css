@@ -7,7 +7,7 @@
 body {
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
+            background: linear-gradient(180deg, var(--xanh-nhat), var(--xanh-bien));
             display: flex;
             justify-content: center;
             align-items: center;
@@ -25,11 +25,11 @@ body {
         h1 {
             margin-top: 0;
             text-align: center;
-            color: #0b3d5c;
+            color: var(--xanh-dam);
         }
 
         .sapo {
-            background-color: #0b3d5c;
+            background-color: var(--xanh-dam);
             color: #ffffff;
             font-style: italic;
             padding: 14px 18px;
@@ -53,7 +53,7 @@ body {
 
         .than-bai::first-letter {
             font-size: 3rem;
-            color: #0b3d5c;
+            color: var(--xanh-dam);
             float: left;
             line-height: 0.85;
             padding: 0.1rem 0.4rem 0 0;
