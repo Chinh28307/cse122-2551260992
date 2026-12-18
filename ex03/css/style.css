@@ -57,3 +57,20 @@ body {
             line-height: 0.85;
             padding: 0.1rem 0.4rem 0 0;
         }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+
+            .anh-noi {
+                float: none;
+                width: 100%;
+                height: auto;
+                margin: 0 0 16px 0;
+            }
+
+            .bai-viet {
+                padding: 18px;
+            }
+        }
