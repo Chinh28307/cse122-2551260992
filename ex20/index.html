@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Phòng thí nghiệm thử nghiệm 13 hiệu ứng ảnh bằng CSS3 Filter, Transform và SVG Filter."
+  >
   <title>Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <svg class="svg-filters" width="0" height="0" aria-hidden="true" focusable="false">
@@ -34,7 +39,9 @@
         id="anhHieuUng"
         class="anh-hoa-hong hieu-ung-gray"
         src="images/hoahong.gif"
-        alt="Hoa hồng"
+        alt="Bông hoa hồng dùng để minh họa 13 hiệu ứng ảnh"
+        width="240"
+        height="240"
       >
       <p class="chu-nghe-thuat">Special For You</p>
     </section>
@@ -57,36 +64,5 @@
 
     <p id="trangThai" class="sr-only" aria-live="polite">Đang áp dụng hiệu ứng: Gray</p>
   </main>
-
-  <script>
-    (function () {
-      const anh = document.getElementById("anhHieuUng");
-      const thanhNut = document.querySelector(".thanh-nut");
-      const danhSachNut = Array.from(thanhNut.querySelectorAll(".nut-hieu-ung"));
-      const trangThai = document.getElementById("trangThai");
-
-      const tatCaLopHieuUng = danhSachNut.map((nut) => `hieu-ung-${nut.dataset.effect}`);
-
-      thanhNut.addEventListener("click", (event) => {
-        const nutDuocChon = event.target.closest(".nut-hieu-ung");
-        if (!nutDuocChon) return;
-
-        const hieuUngMoi = nutDuocChon.dataset.effect;
-
-        // Cập nhật trạng thái nút được chọn
-        danhSachNut.forEach((nut) => {
-          const laNutHienTai = nut === nutDuocChon;
-          nut.classList.toggle("active", laNutHienTai);
-          nut.setAttribute("aria-pressed", String(laNutHienTai));
-        });
-
-        // Áp dụng lớp hiệu ứng tương ứng lên ảnh
-        anh.classList.remove(...tatCaLopHieuUng);
-        anh.classList.add(`hieu-ung-${hieuUngMoi}`);
-
-        trangThai.textContent = `Đang áp dụng hiệu ứng: ${nutDuocChon.textContent}`;
-      });
-    })();
-  </script>
 </body>
 </html>
