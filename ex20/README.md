@@ -23,14 +23,16 @@ Nâng cấp bài tập hiệu ứng ảnh từ IE Filter cũ sang chuẩn **CSS3
 ## 2. Cấu trúc thư mục
 
 ```text
-.
+ex20/
 ├── index.html
-├── style.css
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
 ├── README.md
 └── images/
     └── hoahong.gif
 ```
-
 
 ## 3. Bảng 13 hiệu ứng ảnh
 
@@ -52,17 +54,39 @@ Nâng cấp bài tập hiệu ứng ảnh từ IE Filter cũ sang chuẩn **CSS3
 
 ## 4. Điểm kỹ thuật nổi bật
 
-- **Tách riêng cấu trúc và định dạng:** Giao diện HTML (`index.html`) liên kết tới tệp CSS riêng (`style.css`) qua thẻ `<link rel="stylesheet" href="style.css">`, dễ đọc và bảo trì.
+- **Tách riêng cấu trúc, định dạng và xử lý:** `index.html` liên kết CSS tại `css/style.css` và JavaScript tại `js/app.js` (dùng `defer`), giúp dễ đọc và bảo trì.
+- **Biến màu CSS & hỗ trợ giao diện sáng/tối:** Khai báo toàn bộ màu sắc trong `:root`, mặc định theme tối `#1c2226` và thích ứng `@media (prefers-color-scheme: light)`.
 - **Chữ vàng ánh kim:** Kết hợp `linear-gradient` với `-webkit-background-clip: text`, `background-clip: text` và `color: transparent`.
 - **Bộ lọc gợn sóng SVG (`#song`):** Đặt thẻ `<svg>` với `width="0" height="0"` và `position: absolute` (không dùng `display: none` để tránh trình duyệt bỏ qua `<filter>`).
-- **Chuyển động mượt & trợ năng:** Khai báo `transition` ở trạng thái nền `.anh-hoa-hong` và `.nut-hieu-ung` để hiệu ứng chạy hai chiều; hỗ trợ `aria-pressed`, `aria-live="polite"` và `@media (prefers-reduced-motion: reduce)`.
+- **Responsive, chống nhảy bố cục & trợ năng:** Có thuộc tính `width`/`height` cho thẻ `<img>`, media query cho màn hình nhỏ (`600px`, `480px`), `aria-pressed`, `aria-live="polite"` và `@media (prefers-reduced-motion: reduce)`.
 
 ## 5. Tài nguyên và cách chạy
 
-1. Đặt `index.html`, `style.css`, `README.md` cùng cấp thư mục và đặt tệp ảnh vào `images/hoahong.gif`.
-2. Mở tệp `index.html` trực tiếp bằng trình duyệt hoặc chạy qua **Live Server** trong VS Code.
-3. Nhấn lần lượt từng nút trong `.thanh-nut` để kiểm tra màu nút đang chọn (`#0d6efd`) và 13 hiệu ứng trên ảnh.
+1. Giữ đúng cấu trúc thư mục ở trên, trong đó CSS nằm tại `css/style.css`, JavaScript nằm tại `js/app.js` và ảnh nằm tại `images/hoahong.gif`.
+2. Chạy máy chủ tĩnh từ thư mục `ex20` bằng một trong các lệnh:
 
-### Minh họa ảnh tài nguyên
+   ```bash
+   npx serve .
+   ```
+
+   Hoặc:
+
+   ```bash
+   python -m http.server 5500
+   ```
+
+3. Mở địa chỉ được máy chủ hiển thị (hoặc `http://localhost:5500`) và nhấn lần lượt các nút trong `.thanh-nut` để xem 13 hiệu ứng.
+
+## 6. Ảnh chụp màn hình kết quả
+
+Ảnh tài nguyên gốc:
 
 ![Hoa hồng](images/hoahong.gif)
+
+Giao diện mặc định (hiệu ứng Gray):
+
+![Giao diện mặc định hiệu ứng Gray](images/demo-gray.png)
+
+Giao diện khi chọn hiệu ứng Glow:
+
+![Giao diện hiệu ứng Glow](images/demo-glow.png)
