@@ -20,24 +20,6 @@ html {
   object-fit: cover;
 }
 
-.card-body {
-  display: flex;
-  flex-direction: column;
-}
-
-.card-body .btn {
-  box-sizing: border-box;
-  display: inline-block;
-  height: 32px;
-  padding-block: 0;
-  line-height: 30px;
-  text-align: center;
-}
-
-.page-footer {
-  margin-top: 28px;
-}
-
 @media (min-width: 768px) {
   body {
     width: calc(100% - 48px);
@@ -56,10 +38,6 @@ html {
   main.container {
     max-width: 100%;
     padding-inline: 28px;
-  }
-
-  main.container {
-    padding-bottom: 0 !important;
   }
 
   footer {
