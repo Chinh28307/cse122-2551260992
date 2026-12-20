@@ -20,6 +20,20 @@ html {
   object-fit: cover;
 }
 
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body .btn {
+  box-sizing: border-box;
+  display: inline-block;
+  height: 32px;
+  padding-block: 0;
+  line-height: 30px;
+  text-align: center;
+}
+
 @media (min-width: 768px) {
   body {
     width: calc(100% - 48px);
