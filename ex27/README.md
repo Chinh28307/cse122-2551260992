@@ -31,7 +31,7 @@ ex27/
 1. Tải (clone) kho mã nguồn về máy:
 
    ```bash
-   git clone [https://github.com/Chinh28307/cse122-2551260992.git](https://github.com/Chinh28307/cse122-2551260992.git)
+   git clone https://github.com/Chinh28307/cse122-2551260992.git
    ```
 
 2. Di chuyển vào thư mục bài tập `ex27`:
