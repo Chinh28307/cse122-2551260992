@@ -1,0 +1,110 @@
+:root {
+  --card-img-height: 175px;
+  --page-bg: #f3f4f6;
+  --surface-bg: #ffffff;
+  --surface-border: #e5e7eb;
+  --text-color: #111827;
+  --muted-text: #6b7280;
+  --accordion-active-bg: #dbeafe;
+  --accordion-active-text: #1d4ed8;
+  --accordion-active-border: #93c5fd;
+  --dialog-backdrop: rgb(15 23 42 / 65%);
+  --card-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.card-img-top {
+  width: 100%;
+  height: var(--card-img-height);
+  object-fit: cover;
+  display: block;
+}
+
+/* Hỗ trợ chế độ tối theo hệ thống */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #0f172a;
+    --surface-bg: #1e293b;
+    --surface-border: #334155;
+    --text-color: #f1f5f9;
+    --muted-text: #cbd5e1;
+    --accordion-active-bg: #1e3a5f;
+    --accordion-active-text: #bfdbfe;
+    --accordion-active-border: #3b82f6;
+    --dialog-backdrop: rgb(0 0 0 / 70%);
+    --card-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  }
+
+  body.bg-1 {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+  }
+
+  .card {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+    box-shadow: var(--card-shadow);
+  }
+
+  .card .fg-3 {
+    color: var(--muted-text);
+  }
+
+  .accordion {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  .accordion-item {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+  }
+
+  .accordion-header {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+  }
+
+  .accordion-item[open] > .accordion-header {
+    background-color: var(--accordion-active-bg);
+    color: var(--accordion-active-text);
+    border-bottom-color: var(--accordion-active-border);
+  }
+
+  .accordion-body {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+  }
+
+  .dialog {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+  }
+
+  .dialog-header,
+  .dialog-footer {
+    border-color: var(--surface-border);
+  }
+
+  .dialog::backdrop {
+    background-color: var(--dialog-backdrop);
+  }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card,
+  .accordion-icon,
+  .dialog,
+  button {
+    transition: none;
+  }
+}
