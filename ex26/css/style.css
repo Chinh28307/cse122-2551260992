@@ -1,0 +1,87 @@
+:root {
+  --club-card-max-width: 720px;
+  --page-bg: #f3f4f6;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --text-color: #111827;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --input-placeholder: #6b7280;
+  --alert-bg: #dcfce7;
+  --alert-text: #166534;
+  --alert-border: #86efac;
+  --card-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.club-card {
+  max-width: var(--club-card-max-width);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --text-color: #f1f5f9;
+    --input-bg: #0f172a;
+    --input-border: #475569;
+    --input-placeholder: #94a3b8;
+    --alert-bg: #052e16;
+    --alert-text: #bbf7d0;
+    --alert-border: #166534;
+    --card-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  }
+
+  body.bg-1 {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+  }
+
+  .club-card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--text-color);
+    box-shadow: var(--card-shadow);
+  }
+
+  .club-card .form-control {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-color);
+  }
+
+  .club-card .form-control::placeholder {
+    color: var(--input-placeholder);
+  }
+
+  .club-card .form-label,
+  .club-card .form-field label {
+    color: var(--text-color);
+  }
+
+  .club-card .alert.theme-success {
+    background-color: var(--alert-bg);
+    color: var(--alert-text);
+    border-color: var(--alert-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .club-card .form-control,
+  .club-card button {
+    transition: none;
+  }
+}
