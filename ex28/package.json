@@ -1,0 +1,18 @@
+{
+  "name": "ex28",
+  "version": "1.0.0",
+  "description": "Trang giới thiệu hành trình du lịch kết hợp Carousel và Nav Pills / Tabs bằng Bootstrap 6",
+  "keywords": [
+    "bootstrap-6",
+    "carousel",
+    "tabs",
+    "nav-pills",
+    "responsive",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "private": true,
+  "scripts": {
+    "serve": "npx serve ."
+  }
+}
