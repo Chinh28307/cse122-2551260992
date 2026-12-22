@@ -1,0 +1,132 @@
+:root {
+  --page-max-width: 960px;
+  --page-bg: #f3f4f6;
+  --surface-bg: #ffffff;
+  --surface-border: #e5e7eb;
+  --surface-striped: #263348;
+  --surface-hover: #334155;
+  --thead-dark-bg: #0b1220;
+  --text-color: #111827;
+  --muted-text: #94a3b8;
+  --pagination-active-bg: #0d6efd;
+  --pagination-active-text: #ffffff;
+  --focus-ring: #1d4ed8;
+  --card-shadow: 0 4px 16px rgb(15 23 42 / 8%);
+}
+
+.container {
+  max-width: var(--page-max-width);
+}
+
+.card-header-row {
+  gap: 0.75rem;
+}
+
+.table-responsive .table {
+  min-width: 560px;
+}
+
+a.page-link:focus-visible,
+.table-responsive:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Tối ưu khoảng cách và cuộn ngang trên màn hình nhỏ */
+@media (max-width: 576px) {
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-header-row {
+    flex-wrap: wrap;
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    white-space: nowrap;
+  }
+}
+
+/* Hỗ trợ chế độ tối theo hệ thống */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #0f172a;
+    --surface-bg: #1e293b;
+    --surface-border: #334155;
+    --text-color: #f1f5f9;
+    --focus-ring: #60a5fa;
+    --card-shadow: 0 6px 20px rgb(0 0 0 / 35%);
+  }
+
+  body.bg-1 {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+  }
+
+  .card {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+    box-shadow: var(--card-shadow);
+  }
+
+  .table {
+    color: var(--text-color);
+    border-color: var(--surface-border);
+  }
+
+  .table thead[data-bs-theme="dark"] th {
+    background-color: var(--thead-dark-bg);
+    color: var(--text-color);
+    border-color: var(--surface-border);
+  }
+
+  .table tbody > tr > th,
+  .table tbody > tr > td {
+    background-color: var(--surface-bg);
+    color: var(--text-color);
+    border-color: var(--surface-border);
+  }
+
+  .table-striped tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--surface-striped);
+    color: var(--text-color);
+  }
+
+  .table-hover tbody > tr:hover > * {
+    background-color: var(--surface-hover);
+    color: var(--text-color);
+  }
+
+  .pagination .page-link {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+  }
+
+  .pagination .page-item.active .page-link {
+    background-color: var(--pagination-active-bg);
+    border-color: var(--pagination-active-bg);
+    color: var(--pagination-active-text);
+  }
+
+  .pagination .page-item.disabled .page-link {
+    background-color: var(--page-bg);
+    border-color: var(--surface-border);
+    color: var(--muted-text);
+  }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .table tbody > tr > *,
+  .page-link {
+    transition: none;
+  }
+}
