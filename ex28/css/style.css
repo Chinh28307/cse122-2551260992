@@ -1,0 +1,108 @@
+:root {
+  --page-max-width: 900px;
+  --carousel-img-height: 360px;
+  --caption-max-width: calc(100% - 5.5rem);
+  --page-bg: #f3f4f6;
+  --surface-bg: #ffffff;
+  --surface-border: #e5e7eb;
+  --text-color: #111827;
+  --muted-text: #4b5563;
+  --shadow-color: 0 4px 16px rgb(15 23 42 / 8%);
+  --focus-ring: #1d4ed8;
+}
+
+.container {
+  max-width: var(--page-max-width);
+}
+
+.carousel-img {
+  height: var(--carousel-img-height);
+  object-fit: cover;
+}
+
+.carousel-caption-box {
+  width: max-content;
+  max-width: var(--caption-max-width);
+}
+
+button:focus-visible,
+.nav-link:focus-visible,
+.tab-pane:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Điều chỉnh tỷ lệ ảnh và hộp chú thích gọn hơn trên màn hình nhỏ */
+@media (max-width: 576px) {
+  :root {
+    --carousel-img-height: 240px;
+    --caption-max-width: calc(100% - 4.5rem);
+  }
+
+  .carousel-caption-box {
+    padding: 0.5rem 0.875rem;
+  }
+
+  .carousel-caption-box h5 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .carousel-caption-box p {
+    font-size: 0.875rem;
+  }
+}
+
+/* Hỗ trợ chế độ tối theo hệ thống */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #0f172a;
+    --surface-bg: #1e293b;
+    --surface-border: #334155;
+    --text-color: #f1f5f9;
+    --muted-text: #cbd5e1;
+    --shadow-color: 0 6px 20px rgb(0 0 0 / 35%);
+    --focus-ring: #60a5fa;
+  }
+
+  body.bg-1 {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+  }
+
+  .nav-pills .nav-link:not(.active) {
+    color: var(--muted-text);
+  }
+
+  .nav-pills .nav-link:not(.active):hover,
+  .nav-pills .nav-link:not(.active):focus-visible {
+    color: var(--text-color);
+  }
+
+  .tab-content.bg-body {
+    background-color: var(--surface-bg);
+    border-color: var(--surface-border);
+    color: var(--text-color);
+    box-shadow: var(--shadow-color);
+  }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .carousel-inner {
+    scroll-behavior: auto;
+  }
+
+  .carousel-item,
+  .tab-pane,
+  .nav-link,
+  button {
+    transition: none;
+    animation: none;
+  }
+}
