@@ -1,0 +1,19 @@
+{
+  "name": "ex30",
+  "version": "1.0.0",
+  "description": "Bảng điều khiển quản trị Admin Dashboard (Sidebar, Stat Cards, Progress và List Group) xây dựng bằng Bootstrap 6",
+  "keywords": [
+    "bootstrap-6",
+    "admin-dashboard",
+    "sidebar",
+    "progress",
+    "list-group",
+    "responsive",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "private": true,
+  "scripts": {
+    "serve": "npx serve ."
+  }
+}
