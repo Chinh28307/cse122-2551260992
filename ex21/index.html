@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid Areas (banner, menu, main, qc) thay thế thẻ frameset và hỗ trợ responsive trên di động."
+    />
+    <meta name="theme-color" content="#c62828" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#8e0000" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c62828'/%3E%3Crect x='5' y='5' width='22' height='6' rx='1.5' fill='%23ffffff'/%3E%3Crect x='5' y='13' width='6' height='14' rx='1.5' fill='%23ffe082'/%3E%3Crect x='13' y='13' width='8' height='14' rx='1.5' fill='%23ffffff'/%3E%3Crect x='23' y='13' width='4' height='14' rx='1.5' fill='%23fca5a5'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 21 — Hệ thống bài tập Lập trình Web</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#noi-dung-chinh">Chuyển đến nội dung chính</a>
+
+    <div class="khung-4-vung">
+      <!-- 1. Vùng Banner trên cùng (kéo dài suốt 3 cột) -->
+      <header class="banner">
+        <img
+          class="logo"
+          src="images/LogoTT.gif"
+          alt="Logo Trung Tâm Tin học"
+        />
+        <h1 class="banner-title">Hệ thống bài tập Lập trình Web</h1>
+      </header>
+
+      <!-- 2. Vùng Menu dọc bên trái (200px) -->
+      <nav class="menu-doc" aria-label="Danh mục bài tập chính">
+        <ul class="menu-list">
+          <li>
+            <a
+              href="#bai-tap-html"
+              class="active"
+              data-section="html"
+              aria-current="page"
+            >
+              Ngôn ngữ HTML
+            </a>
+          </li>
+          <li>
+            <a href="#bai-tap-js" data-section="js">
+              Ngôn ngữ JavaScript
+            </a>
+          </li>
+          <li>
+            <a href="#doi-tuong-js" data-section="doi-tuong">
+              Các đối tượng trong JavaScript
+            </a>
+          </li>
+          <li>
+            <a href="#css-hien-dai" data-section="css">
+              CSS và bố cục hiện đại
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Vùng Nội dung chính ở giữa (1fr) -->
+      <main class="noi-dung" id="noi-dung-chinh" aria-labelledby="tieu-de-muc">
+        <h2 id="tieu-de-muc" class="tieu-de-muc">Bài tập HTML cơ bản</h2>
+
+        <nav class="hop-vang" aria-label="Menu con bài tập">
+          <ul id="menu-con-list">
+            <li><a href="#dao-chuoi" data-sub="dao-chuoi">Đảo chuỗi</a></li>
+            <li><a href="#phan-tich-chuoi" data-sub="phan-tich-chuoi">Phân tích chuỗi</a></li>
+            <li><a href="#tim-thay-the" data-sub="tim-thay-the">Tìm và thay thế</a></li>
+          </ul>
+        </nav>
+
+        <section class="khung-nd" id="khung-nd" aria-live="polite">
+          <p class="khung-nd-mo-dau">Thiết kế trang web có nội dung như sau:</p>
+          <div class="khung-nd-giua">
+            <p>Trung Tâm Tin học – ĐH KHTN</p>
+            <p>Chào mừng các bạn đến với ngôn ngữ HTML</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- 4. Vùng Quảng cáo bên phải (160px) -->
+      <aside class="quang-cao" aria-label="Khu vực quảng cáo">
+        <img src="images/Qcao01.gif" alt="Quảng cáo 1" />
+        <img src="images/Qcao02.gif" alt="Quảng cáo 2" />
+      </aside>
+    </div>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
