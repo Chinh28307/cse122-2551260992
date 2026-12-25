@@ -1,52 +1,39 @@
-const navLinks = [...document.querySelectorAll(".sidebar .nav-link")];
-const statusBanner = document.getElementById("dashboardStatus");
-const addTaskBtn = document.getElementById("addTaskBtn");
-const dialog = document.getElementById("addTaskDialog");
-const form = document.getElementById("addTaskForm");
-const taskNameInput = document.getElementById("taskName");
-const taskChapterSelect = document.getElementById("taskChapter");
-const taskError = document.getElementById("taskError");
-const cancelTaskBtn = document.getElementById("cancelTaskBtn");
-const actionFeedback = document.getElementById("actionFeedback");
-
-const setActiveNav = (selectedLink) => {
-  navLinks.forEach((link) => {
-    const isActive = link === selectedLink;
-    link.classList.toggle("active", isActive);
-    link.classList.toggle("bg-primary", isActive);
-    link.classList.toggle("rounded", isActive);
-    link.classList.toggle("fg-opacity-50", !isActive);
-
-    if (isActive) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  if (statusBanner) {
-    const label = selectedLink.dataset.section || selectedLink.textContent.trim();
-    statusBanner.textContent = `Đang xem mục ${label}`;
-  }
-};
+// 1. Chuyển trạng thái mục đang chọn trên Sidebar (không dùng href="#")
+const navLinks = document.querySelectorAll(".sidebar .nav-link");
 
 navLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    setActiveNav(link);
+
+    navLinks.forEach((item) => {
+      item.classList.remove("active", "bg-primary", "rounded");
+      item.classList.add("fg-opacity-50");
+      item.removeAttribute("aria-current");
+    });
+
+    link.classList.add("active", "bg-primary", "rounded");
+    link.classList.remove("fg-opacity-50");
+    link.setAttribute("aria-current", "page");
   });
 });
 
-if (addTaskBtn && dialog && form && taskNameInput && taskChapterSelect) {
-  addTaskBtn.addEventListener("click", () => {
-    if (taskError) taskError.hidden = true;
-    form.reset();
-    dialog.showModal();
-    taskNameInput.focus();
-  });
+// 2. Mở / đóng native <dialog> cho nút "+ Thêm bài tập"
+const addDialog = document.getElementById("dialog-add-task");
+const openTriggers = document.querySelectorAll("[data-dialog-open]");
 
-  cancelTaskBtn?.addEventListener("click", () => {
-    dialog.close();
+openTriggers.forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const targetId = trigger.getAttribute("data-dialog-open");
+    const dialog = targetId ? document.getElementById(targetId) : null;
+    if (dialog && typeof dialog.showModal === "function") {
+      dialog.showModal();
+    }
+  });
+});
+
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.querySelectorAll("[data-dialog-close]").forEach((closeBtn) => {
+    closeBtn.addEventListener("click", () => dialog.close());
   });
 
   dialog.addEventListener("click", (event) => {
@@ -54,27 +41,53 @@ if (addTaskBtn && dialog && form && taskNameInput && taskChapterSelect) {
       dialog.close();
     }
   });
+});
 
-  form.addEventListener("submit", (event) => {
+// 3. Thêm dòng mới vào danh sách "Tiến độ theo chương" an toàn bằng textContent
+const addForm = document.getElementById("form-add-task");
+const chapterNameInput = document.getElementById("input-chapter-name");
+const badgeTextInput = document.getElementById("input-badge-text");
+const badgeThemeSelect = document.getElementById("select-badge-theme");
+const dialogError = document.getElementById("dialog-error");
+const chapterList = document.getElementById("chapter-list");
+
+if (addForm && chapterList && addDialog) {
+  addForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const title = taskNameInput.value.trim();
 
-    if (!title) {
-      if (taskError) taskError.hidden = false;
-      taskNameInput.focus();
+    const name = chapterNameInput.value.trim();
+    const badgeText = badgeTextInput.value.trim();
+    const themeClass = badgeThemeSelect.value;
+
+    if (!name || !badgeText) {
+      dialogError.textContent = "Vui lòng nhập đầy đủ tên bài tập / chương và nhãn tiến độ.";
+      dialogError.hidden = false;
+      if (!name) {
+        chapterNameInput.focus();
+      } else {
+        badgeTextInput.focus();
+      }
       return;
     }
 
-    const chapter = taskChapterSelect.value;
-    dialog.close();
+    const li = document.createElement("li");
+    li.className =
+      "list-group-item chapter-item d-flex justify-content-between align-items-center";
 
-    if (actionFeedback) {
-      actionFeedback.textContent = `Đã ghi nhận bài tập "${title}" vào ${chapter}.`;
-      actionFeedback.hidden = false;
-    }
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = name;
 
-    if (statusBanner) {
-      statusBanner.textContent = `Đã thêm bài tập ${title} vào ${chapter}`;
-    }
+    const badgeSpan = document.createElement("span");
+    badgeSpan.className = `badge ${themeClass}`;
+    badgeSpan.textContent = badgeText;
+
+    li.append(titleSpan, badgeSpan);
+    chapterList.appendChild(li);
+
+    dialogError.hidden = true;
+    dialogError.textContent = "";
+    addForm.reset();
+    badgeTextInput.value = "Mới mở 10%";
+    addDialog.close();
   });
 }
