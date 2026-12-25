@@ -3,38 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ứng dụng In lịch tờ theo Ngày - Tháng - Năm mô phỏng lịch bloc truyền thống bằng HTML5, CSS3 và JavaScript." />
+    <meta
+      name="description"
+      content="Ứng dụng In lịch tờ theo Ngày - Tháng - Năm mô phỏng lịch bloc truyền thống bằng HTML5, CSS3 và JavaScript."
+    />
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffffff' stroke='%231565c0' stroke-width='2'/%3E%3Crect x='2' y='2' width='28' height='9' rx='4' fill='%23c62828'/%3E%3Ctext x='16' y='25' font-size='14' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%231565c0'%3E12%3C/text%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffffff' stroke='%231565c0' stroke-width='2'/%3E%3Crect x='2' y='2' width='28' height='9' rx='4' fill='%23c62828'/%3E%3Ctext x='16' y='25' font-size='14' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%231565c0'%3E12%3C/text%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <title>In lịch tờ theo Ngày – Tháng – Năm | Bài 12</title>
   </head>
   <body>
-    <main class="khung-bai">
-      <h1 class="visually-hidden">Ứng dụng In lịch tờ theo Ngày – Tháng – Năm</h1>
+    <header class="visually-hidden">
+      <h1 id="tieu-de-lich">Ứng dụng In lịch tờ theo Ngày – Tháng – Năm</h1>
+    </header>
 
-      <div class="to-lich" id="ket-qua" aria-live="polite" aria-label="Thứ Năm, ngày 24 tháng 12 năm 2026">
+    <main class="khung-bai">
+      <section
+        class="to-lich"
+        id="ket-qua"
+        aria-labelledby="tieu-de-lich"
+        aria-live="polite"
+        aria-label="Thứ Sáu, ngày 25 tháng 12 năm 2026"
+      >
         <div class="nam" id="hien-nam">2026</div>
         <div class="thang" id="hien-thang">Tháng 12</div>
-        <div class="ngay" id="hien-ngay">24</div>
-        <div class="thu" id="hien-thu">Thứ Năm</div>
-      </div>
+        <div class="ngay" id="hien-ngay">25</div>
+        <div class="thu" id="hien-thu">Thứ Sáu</div>
+      </section>
 
-      <p class="chao" id="loi-chao">Chào buổi chiều!</p>
+      <p class="chao" id="loi-chao">Chào buổi sáng!</p>
 
       <form id="form-lich" novalidate aria-label="Biểu mẫu tra cứu ngày trên lịch">
         <div class="nhom-nhap">
           <label for="nhap-ngay">Ngày</label>
-          <input type="number" id="nhap-ngay" name="day" min="1" max="31" inputmode="numeric" value="24" required />
+          <input
+            type="number"
+            id="nhap-ngay"
+            name="day"
+            min="1"
+            max="31"
+            inputmode="numeric"
+            value="25"
+            required
+          />
         </div>
         <div class="nhom-nhap">
           <label for="nhap-thang">Tháng</label>
-          <input type="number" id="nhap-thang" name="month" min="1" max="12" inputmode="numeric" value="12" required />
+          <input
+            type="number"
+            id="nhap-thang"
+            name="month"
+            min="1"
+            max="12"
+            inputmode="numeric"
+            value="12"
+            required
+          />
         </div>
         <div class="nhom-nhap">
           <label for="nhap-nam">Năm</label>
-          <input type="number" id="nhap-nam" name="year" min="1" max="9999" inputmode="numeric" value="2026" required />
+          <input
+            type="number"
+            id="nhap-nam"
+            name="year"
+            min="1"
+            max="9999"
+            inputmode="numeric"
+            value="2026"
+            required
+          />
         </div>
         <button type="submit" class="nut-in" aria-label="In lịch">In <br />lịch</button>
       </form>
