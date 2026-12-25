@@ -1,191 +1,195 @@
-:root {
-  --sidebar-width: 230px;
-  --progress-height: 6px;
-  --page-bg: #f3f4f6;
-  --sidebar-bg: #111827;
-  --sidebar-border: #1e293b;
-  --surface-bg: #ffffff;
-  --surface-border: #e5e7eb;
-  --text-color: #111827;
-  --muted-text: #4b5563;
-  --progress-track: #e5e7eb;
-  --feedback-bg: #dcfce7;
-  --feedback-text: #166534;
-  --feedback-border: #86efac;
-  --error-text: #b91c1c;
-  --cancel-bg: #f3f4f6;
-  --cancel-border: #d1d5db;
-  --focus-ring: #1d4ed8;
-  --sidebar-focus-ring: #60a5fa;
-  --card-shadow: 0 4px 16px rgb(15 23 42 / 8%);
-}
-
+/* Kích thước cố định cho thanh bên trái theo đặc tả Bootstrap 6 (nằm ngoài @layer nên luôn thắng tiện ích) */
 .sidebar {
-  width: var(--sidebar-width);
-  flex-shrink: 0;
+  width: 230px;
+  flex: 0 0 230px;
 }
 
+.sidebar-title {
+  border-bottom-color: rgb(255 255 255 / 22%);
+}
+
+/* Khai báo tường minh justify-content và align-items */
 .sidebar .nav-link {
   justify-content: flex-start;
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  align-items: center;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.sidebar .nav-link:not(.active):hover,
-.sidebar .nav-link:not(.active):focus-visible {
-  color: #ffffff;
-  opacity: 1;
-  background-color: rgb(255 255 255 / 12%);
-  border-radius: 0.375rem;
+.sidebar .nav-link:not(.active):hover {
+  background-color: rgb(255 255 255 / 8%);
+  opacity: 0.9;
 }
 
 .dashboard-main {
   min-width: 0;
 }
 
-.dashboard-header {
+.topbar-row,
+.chapter-item,
+.dialog-header,
+.dialog-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
 }
 
-.kpi-value {
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-}
-
+/* Chiều cao thanh tiến độ 6px theo đặc tả Bootstrap 6 */
 .progress {
-  --bs-progress-height: var(--progress-height);
-  height: var(--progress-height);
+  --bs-progress-height: 6px;
+  height: 6px;
 }
 
-.chapter-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
+.stat-card .progress {
+  margin-top: 0.875rem;
 }
 
+.chapter-item .badge {
+  white-space: nowrap;
+}
+
+/* Chân trang nhỏ gọn */
 .dashboard-footer {
-  color: var(--muted-text);
-  font-size: 0.875rem;
+  margin-top: 1.5rem;
+  color: #64748b;
+  font-size: 0.8125rem;
+  text-align: center;
 }
 
-.action-feedback {
-  background-color: var(--feedback-bg);
-  color: var(--feedback-text);
-  border: 1px solid var(--feedback-border);
-  font-size: 0.9375rem;
+/* Ẩn hỗ trợ trình đọc màn hình */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-.task-dialog {
-  width: min(100% - 2rem, 420px);
-  padding: 1.5rem;
-  margin: auto;
-  background-color: var(--surface-bg);
-  color: var(--text-color);
-  border: 1px solid var(--surface-border);
+/* Hộp thoại native <dialog> */
+.app-dialog {
+  width: min(92vw, 440px);
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 25%);
 }
 
-.task-dialog::backdrop {
+.app-dialog::backdrop {
   background-color: rgb(15 23 42 / 55%);
 }
 
-.task-label {
-  display: block;
-  font-size: 0.875rem;
+.dialog-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.task-input,
-.task-select {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--cancel-border);
-  border-radius: 0.375rem;
-  background-color: var(--surface-bg);
-  color: var(--text-color);
-  font-size: 0.9375rem;
-}
-
-.task-error {
-  color: var(--error-text);
-  font-size: 0.875rem;
-}
-
-.task-dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-.btn-cancel {
-  padding: 0.375rem 0.75rem;
-  background-color: var(--cancel-bg);
-  color: var(--text-color);
-  border: 1px solid var(--cancel-border);
-  border-radius: 0.375rem;
+.dialog-close-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
 }
 
-button:focus-visible,
+.dialog-body {
+  padding: 1rem 1.25rem;
+}
+
+.dialog-field {
+  margin-bottom: 0.875rem;
+}
+
+.dialog-field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dialog-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.9375rem;
+}
+
+.dialog-error {
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #991b1b;
+  font-size: 0.875rem;
+}
+
+.dialog-footer {
+  justify-content: flex-end;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dialog-btn-cancel {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* Viền focus rõ ràng khi dùng bàn phím */
 a:focus-visible,
+button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--focus-ring);
+  outline: 3px solid #2563eb;
   outline-offset: 2px;
 }
 
-.sidebar .nav-link:focus-visible {
-  outline-color: var(--sidebar-focus-ring);
-}
-
-/* Chuyển sidebar thành thanh ngang trên màn hình tablet/mobile dưới 768px */
+/* Responsive dưới breakpoint md (768px) */
 @media (max-width: 767.98px) {
-  .dashboard-layout {
-    display: flex;
-    flex-direction: column;
-  }
-
   .sidebar {
     width: 100%;
-    flex: none;
+    flex: 0 0 100%;
+    padding: 1rem;
   }
 
   .sidebar .nav {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
-  }
-
-  .sidebar .nav-item {
-    flex: 1 1 auto;
+    margin-top: 0.75rem;
   }
 
   .sidebar .nav-link {
     width: auto;
-    justify-content: center;
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.85rem;
   }
 
   .dashboard-main {
+    flex: 0 0 100%;
     width: 100%;
-    flex: 1 0 auto;
-  }
-}
-
-/* Tinh chỉnh khoảng cách gọn hơn trên điện thoại nhỏ */
-@media (max-width: 576px) {
-  .sidebar,
-  .dashboard-main {
-    padding: 1rem;
+    padding: 1.25rem;
   }
 
-  .dashboard-header {
+  .topbar-row {
     flex-wrap: wrap;
-  }
-
-  .dashboard-header h3 {
-    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
   }
 
   .chapter-item {
@@ -193,98 +197,66 @@ select:focus-visible {
   }
 }
 
-/* Hỗ trợ chế độ tối theo hệ thống */
+/* Chế độ tối theo thiết lập hệ thống */
 @media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page-bg: #0f172a;
-    --sidebar-bg: #020617;
-    --sidebar-border: #1e293b;
-    --surface-bg: #1e293b;
-    --surface-border: #334155;
-    --text-color: #f1f5f9;
-    --muted-text: #cbd5e1;
-    --progress-track: #334155;
-    --feedback-bg: #064e3b;
-    --feedback-text: #d1fae5;
-    --feedback-border: #059669;
-    --error-text: #fca5a5;
-    --cancel-bg: #334155;
-    --cancel-border: #475569;
-    --focus-ring: #60a5fa;
-    --card-shadow: 0 6px 20px rgb(0 0 0 / 35%);
-  }
-
   body.bg-1 {
-    background-color: var(--page-bg);
-    color: var(--text-color);
+    background-color: #0f172a;
+    color: #f1f5f9;
   }
 
   .sidebar.bg-inverse {
-    background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--sidebar-border);
+    background-color: #020617;
   }
 
-  .card {
-    background-color: var(--surface-bg);
-    border-color: var(--surface-border);
-    color: var(--text-color);
-    box-shadow: var(--card-shadow);
-  }
-
-  .card-header.bg-white {
-    background-color: var(--surface-bg);
-    color: var(--text-color);
-    border-bottom-color: var(--surface-border);
-  }
-
+  .card,
+  .card-header.bg-white,
   .list-group-item {
-    background-color: var(--surface-bg);
-    color: var(--text-color);
-    border-color: var(--surface-border);
+    background-color: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
   }
 
   .fg-3 {
-    color: var(--muted-text);
-  }
-
-  .kpi-value.fg-primary {
-    color: #60a5fa;
-  }
-
-  .kpi-value.fg-success {
-    color: #4ade80;
-  }
-
-  .kpi-value.fg-warning {
-    color: #fbbf24;
-  }
-
-  .kpi-value.fg-danger {
-    color: #f87171;
+    color: #cbd5e1;
   }
 
   .progress {
-    background-color: var(--progress-track);
+    background-color: #334155;
   }
 
-  .task-input,
-  .task-select {
-    background-color: var(--page-bg);
-    border-color: var(--cancel-border);
-    color: var(--text-color);
+  .dashboard-footer {
+    color: #cbd5e1;
+  }
+
+  .app-dialog {
+    border-color: #475569;
+    background-color: #1e293b;
+    color: #f1f5f9;
+  }
+
+  .dialog-header,
+  .dialog-footer {
+    border-color: #334155;
+  }
+
+  .dialog-input,
+  .dialog-btn-cancel,
+  .dialog-close-btn {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  .dialog-error {
+    border-color: #dc2626;
+    background-color: #450a0a;
+    color: #fecaca;
   }
 }
 
-/* Tôn trọng tùy chọn giảm chuyển động của hệ thống */
+/* Tôn trọng tùy chọn giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .sidebar .nav-link,
-  .progress-bar {
+  .sidebar .nav-link {
     transition: none;
-    animation: none;
   }
 }
