@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bài 22: Chuyển đổi giao diện Sáng / Tối bằng CSS Variables (:root, body.toi), nút gạt Toggle Switch và hiệu ứng transition mượt bằng JavaScript."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='5' y='10' width='22' height='12' rx='6' fill='%2360a5fa'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 22 — Chế độ Tối / Sáng</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#noi-dung-chinh">Chuyển đến nội dung chính</a>
+
+    <div class="khung-trang">
+      <header class="thanh-dau">
+        <h1 class="tieu-de-trang">Chế độ Tối / Sáng</h1>
+        <button
+          type="button"
+          id="nut-doi-giao-dien"
+          class="cong-gat"
+          role="switch"
+          aria-checked="false"
+          aria-label="Chuyển đổi chế độ Tối và Sáng"
+        ></button>
+      </header>
+
+      <main id="noi-dung-chinh" class="danh-sach-the">
+        <article class="the" aria-labelledby="the-bien-css">
+          <h2 id="the-bien-css">Biến CSS (CSS Variables)</h2>
+          <p>
+            Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class
+            <code>.toi</code>.
+          </p>
+        </article>
+
+        <article class="the" aria-labelledby="the-js">
+          <h2 id="the-js">Chuyển đổi bằng JavaScript</h2>
+          <p>
+            Nút gạt thêm/bỏ class <code>.toi</code> trên <code>&lt;body&gt;</code> — mọi thành phần
+            tự đổi màu.
+          </p>
+        </article>
+
+        <article class="the" aria-labelledby="the-transition">
+          <h2 id="the-transition">Chuyển màu mượt</h2>
+          <p>
+            Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.
+          </p>
+        </article>
+      </main>
+
+      <footer class="chan-trang">
+        <p id="trang-thai" class="trang-thai" role="status" aria-live="polite">
+          Đây là giao diện ở chế độ SÁNG (đang bật).
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
