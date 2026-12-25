@@ -1,33 +1,83 @@
-# Bài 30 — Bảng điều khiển quản trị Admin Dashboard (CSE.TLU Admin)
+# Bài 30 — Admin Dashboard (CSE.TLU Admin) với Bootstrap 6
 
-Giao diện bảng điều khiển quản trị học phần Web sử dụng **Bootstrap `6.0.0-alpha.2`**, gồm Sidebar cố định `230px`, 4 thẻ chỉ số KPI kèm thanh tiến độ `6px` và danh sách phẳng tiến độ theo chương[cite: 5, 6, 7, 8].
+## 1. Giới thiệu
 
-- **Sinh viên:** Vũ Ngọc Chinh
-- **Lớp:** 67TTNT1
-- **MSSV:** 2551260992
-- **Trường:** Trường Đại học Thủy Lợi
-- **Công nghệ:** HTML5, CSS3, Bootstrap `6.0.0-alpha.2`, JavaScript ES Module
+Trang bảng điều khiển quản trị **CSE.TLU Admin** được xây dựng bằng **Bootstrap `6.0.0-alpha.2`**, kết hợp thanh bên cố định, thẻ chỉ số KPI, danh sách tiến độ theo chương và hộp thoại tương tác `<dialog>` gốc của HTML5.
 
-## Cài đặt và chạy thử
+- **Bố cục quản trị:** Thanh bên (sidebar) cố định rộng `230px` có thể đóng/mở trên màn hình nhỏ, khu vực nội dung chính thích ứng mượt từ `320px` đến màn hình lớn.
+- **Thành phần dữ liệu:** `4` thẻ thống kê KPI kèm thanh tiến độ cao `6px`, danh sách nhóm (`list-group`) hiển thị tiến độ các chương học.
+- **Tương tác JavaScript:** Sử dụng ES Modules (`js/main.js`) để quản lý trạng thái sidebar, điều hướng menu và mở/đóng hộp thoại `<dialog>` thêm bài tập.
+- **Công nghệ & hỗ trợ truy cập:** HTML5 ngữ nghĩa, Bootstrap `6.0.0-alpha.2`, CSS3 tổ chức theo tầng (`css/style.css`), chế độ tối `prefers-color-scheme: dark` và nhãn trợ năng ARIA (`aria-*`).
+
+## 2. Cấu trúc thư mục
+
+```text
+ex30/
+├── index.html
+├── package.json
+├── README.md
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+└── images/
+    ├── demo-desktop.png
+    ├── demo-mobile.png
+    ├── demo-dark.png
+    └── demo-dialog.png
+```
+
+## 3. Cài đặt
 
 ```bash
 git clone [https://github.com/Chinh28307/cse122-2551260992.git](https://github.com/Chinh28307/cse122-2551260992.git)
 cd cse122-2551260992/ex30
 ```
 
-Mở thư mục `ex30` bằng VS Code và chạy `index.html` qua **Live Server**.
+## 4. Cách chạy & kiểm thử
 
-## Cấu trúc giao diện
+### Cách chạy
 
-- **Khung toàn màn hình:** `.container-fluid.px-0 > .row.g-0.min-vh-100`[cite: 6, 8].
-- **Sidebar (`230px`):** `aside.sidebar.bg-inverse.fg-white.p-5` với tiêu đề `CSE.TLU Admin` và menu dọc `Tổng quan`, `Sinh viên`, `Bài tập`, `Báo cáo`[cite: 6].
-- **4 thẻ chỉ số:** Sinh viên (`128` – `80%`), Đã nộp (`96` – `75%`), Chưa nộp (`32` – `25%`), Điểm TB (`7.8` – `78%`) với `.progress { --bs-progress-height: 6px; }`[cite: 7, 8].
-- **Tiến độ theo chương:** `ul.list-group.list-group-flush` gồm 4 chương và `.badge.theme-*`[cite: 7].
-- **Tương tác bổ sung (`js/main.js`):** Chuyển mục active trên sidebar (cập nhật `aria-current="page"`) và thêm mục mới qua `<dialog>` gốc khi bấm `+ Thêm bài tập`.
-- **Responsive & truy cập:** Tự xếp dọc menu dưới `768px`, hỗ trợ `focus-visible`, `prefers-color-scheme: dark` và `prefers-reduced-motion: reduce`.
+Do `js/main.js` sử dụng **ES Modules**, cần chạy trang qua máy chủ cục bộ (không mở trực tiếp bằng đường dẫn `file://`):
 
-## Ảnh minh họa
+- **Cách 1 (Live Server):** Mở thư mục `ex30` bằng VS Code, chuột phải `index.html` → chọn **Open with Live Server**.
+- **Cách 2 (`npm`):** Chạy lệnh sau tại thư mục `ex30/` (cần có Node.js):
 
-- Giao diện máy tính: `images/demo-desktop.png`
-- Chế độ tối: `images/demo-dark.png`
-- Giao diện điện thoại (`375px`): `images/demo-mobile.png`
+```bash
+npm run serve
+```
+
+### Danh sách kiểm thử
+
+1. **Bố cục Desktop:** Kiểm tra sidebar cố định `230px`, 4 thẻ KPI kèm thanh tiến độ `6px` và danh sách tiến độ chương hiển thị thẳng hàng, không lỗi Console.
+2. **Hộp thoại `<dialog>`:** Nhấn nút mở hộp thoại thêm bài tập, xác nhận hộp thoại `<dialog>` hiển thị đúng lớp phủ nền, đóng được bằng nút hủy hoặc phím `Esc`.
+3. **Điều hướng Sidebar:** Chuyển qua lại các mục menu trên thanh bên để kiểm tra cập nhật trạng thái active và thuộc tính ARIA.
+4. **Responsive (`320px` – `375px`):** Bật Device Toolbar (`Ctrl + Shift + M`), kiểm tra đóng/mở sidebar trên di động, thẻ KPI tự xuống dòng và bảng dữ liệu không gây tràn ngang toàn trang.
+5. **Chế độ tối:** Bật `prefers-color-scheme: dark` trong **Rendering**, đảm bảo nền, thẻ thống kê, thanh tiến độ và `<dialog>` giữ độ tương phản tốt.
+
+## 5. Ảnh chụp màn hình
+
+### Giao diện máy tính (Desktop)
+
+![Giao diện máy tính Bài 30](images/demo-desktop.png)
+
+### Giao diện di động (375px)
+
+![Giao diện di động Bài 30](images/demo-mobile.png)
+
+### Chế độ tối (Dark Mode)
+
+![Giao diện chế độ tối Bài 30](images/demo-dark.png)
+
+### Hộp thoại thêm bài tập (`<dialog>`)
+
+![Hộp thoại tương tác Bài 30](images/demo-dialog.png)
+
+## 6. Thông tin tác giả
+
+- **Họ tên:** Vũ Ngọc Chinh
+- **Lớp:** 67TTNT1
+- **MSSV:** 2551260992
+- **Trường:** Trường Đại học Thủy Lợi
+- **GitHub:** https://github.com/Chinh28307
+- **Repository:** https://github.com/Chinh28307/cse122-2551260992
