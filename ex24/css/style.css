@@ -1,5 +1,47 @@
+/* Hệ thống biến màu và thông số đặc tả Bảng giá */
 :root {
   color-scheme: light;
+  --bg-page: #eef2f7;
+  --bg-card: #ffffff;
+  --border-card: #e2e8f0;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --badge-bg: #eef2ff;
+  --badge-text: #4338ca;
+  --text-heading: #0f172a;
+  --text-price: #1e293b;
+  --text-feature: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+  --btn-bg: #f1f5f9;
+  --btn-hover-bg: #e2e8f0;
+  --btn-hover-border: #cbd5e1;
+  --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 12px 28px rgba(15, 23, 42, 0.09);
+  --shadow-hot: 0 18px 40px rgba(79, 70, 229, 0.22);
+  --shadow-hot-hover: 0 22px 46px rgba(79, 70, 229, 0.28);
+  --container-max: 980px;
+  --grid-gap: 20px;
+  --grid-gap-mobile: 18px;
+  --card-padding: 26px 22px;
+  --card-radius: 14px;
+  --badge-radius: 999px;
+  --btn-radius: 8px;
+  --hot-border-width: 2px;
+  --hot-offset: -10px;
+  --hot-offset-hover: -14px;
+  --card-offset-hover: -4px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-size-title: clamp(1.5rem, 3vw, 2rem);
+  --font-size-subtitle: 0.9375rem;
+  --font-size-badge: 12px;
+  --font-size-plan: 18px;
+  --font-size-price: 36px;
+  --font-size-unit: 14px;
+  --font-size-feature: 14px;
+  --font-size-btn: 14px;
+  --transition-card: transform 0.25s ease, box-shadow 0.25s ease;
+  --transition-btn: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 *,
@@ -16,10 +58,10 @@ body {
 
 body {
   min-height: 100vh;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
-  color: #1e293b;
-  background-color: #eef2f7; /* Đậm và ngả xanh xám hơn #f4f6fb để 3 thẻ trắng nổi rõ */
+  color: var(--text-price);
+  background-color: var(--bg-page);
 }
 
 /* Liên kết bỏ qua điều hướng hỗ trợ bàn phím */
@@ -30,8 +72,8 @@ body {
   z-index: 100;
   padding: 10px 16px;
   border-radius: 6px;
-  background-color: #4f46e5;
-  color: #ffffff;
+  background-color: var(--accent);
+  color: var(--text-on-accent);
   font-weight: 600;
   text-decoration: none;
 }
@@ -39,7 +81,7 @@ body {
 .skip-link:focus {
   left: 12px;
   top: 12px;
-  outline: 3px solid #1e293b;
+  outline: 3px solid var(--text-price);
   outline-offset: 2px;
 }
 
@@ -53,7 +95,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: 980px;
+  max-width: var(--container-max);
   margin: 0 auto;
 }
 
@@ -64,23 +106,23 @@ body {
 
 .section-title {
   margin: 0 0 8px;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: var(--font-size-title);
   font-weight: 800;
   line-height: 1.25;
-  color: #0f172a;
+  color: var(--text-heading);
 }
 
 .section-subtitle {
   margin: 0;
-  font-size: 0.9375rem;
-  color: #64748b;
+  font-size: var(--font-size-subtitle);
+  color: var(--text-muted);
 }
 
 /* Lưới 3 gói bằng nhau */
 .plans {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: var(--grid-gap);
   align-items: stretch;
 }
 
@@ -89,30 +131,30 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 26px 22px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  background-color: #ffffff;
+  padding: var(--card-padding);
+  border: 1px solid var(--border-card);
+  border-radius: var(--card-radius);
+  background-color: var(--bg-card);
   text-align: center;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-card);
 }
 
 .plan:not(.hot):hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+  transform: translateY(var(--card-offset-hover));
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Thẻ gói nổi bật (Pro) */
 .plan.hot {
-  border: 2px solid #4f46e5;
-  transform: translateY(-10px);
-  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.22);
+  border: var(--hot-border-width) solid var(--accent);
+  transform: translateY(var(--hot-offset));
+  box-shadow: var(--shadow-hot);
 }
 
 .plan.hot:hover {
-  transform: translateY(-14px);
-  box-shadow: 0 22px 46px rgba(79, 70, 229, 0.28);
+  transform: translateY(var(--hot-offset-hover));
+  box-shadow: var(--shadow-hot-hover);
 }
 
 /* Nhãn gói (Badge) hình viên thuốc */
@@ -120,10 +162,10 @@ body {
   display: inline-block;
   align-self: center;
   padding: 4px 12px;
-  border-radius: 999px;
-  background-color: #eef2ff;
-  color: #4338ca;
-  font-size: 12px;
+  border-radius: var(--badge-radius);
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: var(--font-size-badge);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.4;
@@ -131,25 +173,25 @@ body {
 
 .plan-name {
   margin: 14px 0 8px;
-  font-size: 18px;
+  font-size: var(--font-size-plan);
   font-weight: 700;
   line-height: 1.3;
-  color: #0f172a;
+  color: var(--text-heading);
 }
 
 /* Mức giá lớn kèm đơn vị nhỏ */
 .price {
   margin: 0 0 20px;
-  font-size: 36px;
+  font-size: var(--font-size-price);
   font-weight: 800;
   line-height: 1.15;
-  color: #1e293b;
+  color: var(--text-price);
 }
 
 .price span {
-  font-size: 14px;
+  font-size: var(--font-size-unit);
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
   margin-left: 2px;
 }
 
@@ -159,9 +201,9 @@ body {
   margin: 0 0 24px;
   padding: 0;
   flex: 1;
-  font-size: 14px;
+  font-size: var(--font-size-feature);
   line-height: 1.5;
-  color: #475569;
+  color: var(--text-feature);
 }
 
 .features li {
@@ -177,40 +219,56 @@ body {
   display: block;
   width: 100%;
   padding: 11px 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background-color: #f1f5f9;
-  color: #1e293b;
+  border: 1px solid var(--border-card);
+  border-radius: var(--btn-radius);
+  background-color: var(--btn-bg);
+  color: var(--text-price);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-btn);
   font-weight: 700;
   line-height: 1.4;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: var(--transition-btn);
 }
 
 .btn:hover {
-  background-color: #e2e8f0;
-  border-color: #cbd5e1;
+  background-color: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
 }
 
 .btn:focus-visible {
-  outline: 3px solid #4f46e5;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 .btn-hot {
-  border-color: #4f46e5;
-  background-color: #4f46e5;
-  color: #ffffff;
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--text-on-accent);
 }
 
 .btn-hot:hover {
-  border-color: #4338ca;
-  background-color: #4338ca;
+  border-color: var(--accent-hover);
+  background-color: var(--accent-hover);
 }
 
-/* Responsive: <= 768px chuyển 1 cột và bỏ translateY của gói Pro */
+/* Tôn trọng tùy chọn giảm chuyển động (đặt trước media query mobile) */
+@media (prefers-reduced-motion: reduce) {
+  .plan,
+  .btn {
+    transition: none;
+  }
+
+  .plan:not(.hot):hover {
+    transform: none;
+  }
+
+  .plan.hot:hover {
+    transform: translateY(var(--hot-offset));
+  }
+}
+
+/* Responsive: <= 768px chuyển 1 cột và luôn bỏ translateY của gói Pro */
 @media (max-width: 768px) {
   .pricing-section {
     display: block;
@@ -223,28 +281,12 @@ body {
 
   .plans {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: var(--grid-gap-mobile);
   }
 
   .plan.hot,
   .plan:not(.hot):hover,
   .plan.hot:hover {
     transform: none;
-  }
-}
-
-/* Tôn trọng tùy chọn giảm chuyển động */
-@media (prefers-reduced-motion: reduce) {
-  .plan,
-  .btn {
-    transition: none;
-  }
-
-  .plan:not(.hot):hover {
-    transform: none;
-  }
-
-  .plan.hot:hover {
-    transform: translateY(-10px);
   }
 }
