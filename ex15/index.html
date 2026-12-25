@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bài 15: Ứng dụng máy tính bỏ túi (Calculator) dùng CSS Grid 4 cột và bộ phân tích biểu thức toán học an toàn bằng JavaScript thuần."
+    />
+    <meta name="theme-color" content="#111827" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Crect x='5' y='4' width='22' height='7' rx='2' fill='%23022c22'/%3E%3Crect x='5' y='14' width='5' height='5' rx='1' fill='%2325313f'/%3E%3Crect x='12' y='14' width='5' height='5' rx='1' fill='%2325313f'/%3E%3Crect x='19' y='14' width='8' height='5' rx='1' fill='%230d6efd'/%3E%3Crect x='5' y='21' width='12' height='6' rx='1' fill='%2325313f'/%3E%3Crect x='19' y='21' width='8' height='6' rx='1' fill='%2316a34a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 15 — Máy tính bỏ túi (Calculator)</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#may-tinh">Chuyển đến máy tính</a>
+
+    <main class="khung-trang">
+      <h1 class="tieu-de-trang">Máy tính bỏ túi</h1>
+
+      <div
+        id="may-tinh"
+        class="may-tinh"
+        role="region"
+        aria-label="Máy tính bỏ túi"
+      >
+        <div class="man-hinh" role="status" aria-live="polite">
+          <div class="phep-tinh" aria-label="Biểu thức đang nhập"></div>
+          <div class="ket-qua" aria-label="Kết quả">0</div>
+        </div>
+
+        <div class="luoi-phim" role="group" aria-label="Bàn phím máy tính">
+          <!-- Hàng 1 -->
+          <button
+            type="button"
+            class="phim xoa"
+            data-action="clear"
+            aria-label="Xóa toàn bộ màn hình"
+          >
+            C
+          </button>
+          <button
+            type="button"
+            class="phim op"
+            data-action="paren"
+            aria-label="Chèn dấu ngoặc đơn"
+          >
+            ( )
+          </button>
+          <button
+            type="button"
+            class="phim op"
+            data-action="op"
+            data-value="%"
+            aria-label="Phần trăm"
+          >
+            %
+          </button>
+          <button
+            type="button"
+            class="phim op"
+            data-action="op"
+            data-value="/"
+            aria-label="Chia"
+          >
+            ÷
+          </button>
+
+          <!-- Hàng 2 -->
+          <button type="button" class="phim so" data-action="digit" data-value="7">
+            7
+          </button>
+          <button type="button" class="phim so" data-action="digit" data-value="8">
+            8
+          </button>
+          <button type="button" class="phim so" data-action="digit" data-value="9">
+            9
+          </button>
+          <button
+            type="button"
+            class="phim op"
+            data-action="op"
+            data-value="*"
+            aria-label="Nhân"
+          >
+            ×
+          </button>
+
+          <!-- Hàng 3 -->
+          <button type="button" class="phim so" data-action="digit" data-value="4">
+            4
+          </button>
+          <button type="button" class="phim so" data-action="digit" data-value="5">
+            5
+          </button>
+          <button type="button" class="phim so" data-action="digit" data-value="6">
+            6
+          </button>
+          <button
+            type="button"
+            class="phim op"
+            data-action="op"
+            data-value="-"
+            aria-label="Trừ"
+          >
+            −
+          </button>
+
+          <!-- Hàng 4 -->
+          <button type="button" class="phim so" data-action="digit" data-value="1">
+            1
+          </button>
+          <button type="button" class="phim so" data-action="digit" data-value="2">
+            2
+          </button>
+          <button type="button" class="phim so" data-action="digit" data-value="3">
+            3
+          </button>
+          <button
+            type="button"
+            class="phim op"
+            data-action="op"
+            data-value="+"
+            aria-label="Cộng"
+          >
+            +
+          </button>
+
+          <!-- Hàng 5 -->
+          <button
+            type="button"
+            class="phim so rong"
+            data-action="digit"
+            data-value="0"
+          >
+            0
+          </button>
+          <button
+            type="button"
+            class="phim so"
+            data-action="decimal"
+            aria-label="Dấu thập phân"
+          >
+            .
+          </button>
+          <button
+            type="button"
+            class="phim bang"
+            data-action="equals"
+            aria-label="Tính kết quả"
+          >
+            =
+          </button>
+        </div>
+      </div>
+
+
+      <noscript>
+        <p class="thong-bao-js">
+          Vui lòng bật JavaScript trên trình duyệt để sử dụng máy tính bỏ túi.
+        </p>
+      </noscript>
+    </main>
+
+    <script src="js/evaluator.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
