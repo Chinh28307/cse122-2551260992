@@ -1,84 +1,152 @@
 const form = document.getElementById("form-lich");
-const dayInput = document.getElementById("nhap-ngay");
-const monthInput = document.getElementById("nhap-thang");
-const yearInput = document.getElementById("nhap-nam");
-const yearEl = document.getElementById("hien-nam");
-const monthEl = document.getElementById("hien-thang");
-const dayEl = document.getElementById("hien-ngay");
-const weekdayEl = document.getElementById("hien-thu");
-const greetingEl = document.getElementById("loi-chao");
-const errorEl = document.getElementById("thong-bao-loi");
-const resultCard = document.getElementById("ket-qua");
+const inputNgay = document.getElementById("nhap-ngay");
+const inputThang = document.getElementById("nhap-thang");
+const inputNam = document.getElementById("nhap-nam");
+const allInputs = [inputNgay, inputThang, inputNam];
+
+const hienNam = document.getElementById("hien-nam");
+const hienThang = document.getElementById("hien-thang");
+const hienNgay = document.getElementById("hien-ngay");
+const hienThu = document.getElementById("hien-thu");
+const loiChao = document.getElementById("loi-chao");
+const ketQua = document.getElementById("ket-qua");
+const thongBaoLoi = document.getElementById("thong-bao-loi");
 
 const weekdayFormatter = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
 
-function getGreeting(hour) {
-  if (hour < 12) return "Chào buổi sáng!";
-  if (hour < 18) return "Chào buổi chiều!";
+function chuanHoaThu(date) {
+  const raw = weekdayFormatter.format(date).trim();
+  return raw
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function layLoiChao(hour) {
+  if (hour < 12) {
+    return "Chào buổi sáng!";
+  }
+  if (hour < 18) {
+    return "Chào buổi chiều!";
+  }
   return "Chào buổi tối!";
 }
 
-function updateGreeting() {
-  if (!greetingEl) return;
-  const currentHour = new Date().getHours();
-  greetingEl.textContent = getGreeting(currentHour);
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
-function clearError() {
-  if (!errorEl) return;
-  errorEl.textContent = "";
-  errorEl.hidden = true;
-  dayInput.removeAttribute("aria-invalid");
-  monthInput.removeAttribute("aria-invalid");
-  yearInput.removeAttribute("aria-invalid");
-}
-
-function showError(message, field) {
-  if (errorEl) {
-    errorEl.textContent = message;
-    errorEl.hidden = false;
+function parseSoNguyenDuong(value) {
+  const trimmed = String(value).trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return null;
   }
-  [dayInput, monthInput, yearInput].forEach((input) => {
+  return Number.parseInt(trimmed, 10);
+}
+
+function xoaLoi() {
+  thongBaoLoi.hidden = true;
+  thongBaoLoi.textContent = "";
+  allInputs.forEach((input) => {
     input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
   });
-  if (field) {
-    field.setAttribute("aria-invalid", "true");
-    field.focus();
+}
+
+function hienLoi(message, invalidFields) {
+  xoaLoi();
+  thongBaoLoi.textContent = message;
+  thongBaoLoi.hidden = false;
+
+  invalidFields.forEach((input) => {
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "thong-bao-loi");
+  });
+
+  if (invalidFields.length > 0) {
+    invalidFields[0].focus();
   }
 }
 
-function parsePositiveInteger(value) {
-  const trimmed = value.trim();
-  if (!/^\d+$/.test(trimmed)) return null;
-  const parsed = Number(trimmed);
-  return Number.isSafeInteger(parsed) ? parsed : null;
-}
-
-function buildValidDate(year, month, day) {
-  const date = new Date(year, month - 1, day);
-  if (year < 100) {
-    date.setFullYear(year, month - 1, day);
-  }
-  const isValid =
-    date.getFullYear() === year &&
-    date.getMonth() === month - 1 &&
-    date.getDate() === day;
-  return isValid ? date : null;
-}
-
-function renderCalendar(date) {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
+function hienThiToLich(date) {
   const day = date.getDate();
-  const weekday = weekdayFormatter.format(date);
+  const month = date.getMonth() + 1;
+  const year = date.getFullYear();
+  const thu = chuanHoaThu(date);
 
-  yearEl.textContent = String(year);
-  monthEl.textContent = `Tháng ${month}`; dayEl.textContent = String(day); weekdayEl.textContent = weekday;  if (resultCard) { resultCard.setAttribute( "aria-label", `${weekday}, ngày ${day} tháng ${month} năm ${year}` ); } }  function initCalendar() { const today = new Date(); dayInput.value = String(today.getDate()); monthInput.value = String(today.getMonth() + 1); yearInput.value = String(today.getFullYear()); renderCalendar(today); updateGreeting(); }  if ( form && dayInput && monthInput && yearInput && yearEl && monthEl && dayEl && weekdayEl ) { initCalendar();  form.addEventListener("submit", (event) => { event.preventDefault(); clearError(); updateGreeting();  const day = parsePositiveInteger(dayInput.value); const month = parsePositiveInteger(monthInput.value); const year = parsePositiveInteger(yearInput.value);  if (day === null || day < 1 || day > 31) { showError("Vui lòng nhập Ngày là số nguyên từ 1 đến 31.", dayInput); return; }  if (month === null || month < 1 || month > 12) { showError("Vui lòng nhập Tháng là số nguyên từ 1 đến 12.", monthInput); return; }  if (year === null || year < 1 || year > 9999) { showError("Vui lòng nhập Năm là số nguyên từ 1 đến 9999.", yearInput); return; }  const selectedDate = buildValidDate(year, month, day); if (!selectedDate) { showError( `Ngày ${day}/${month}/${year} không tồn tại trong lịch dương.`,
-        dayInput
+  hienNam.textContent = String(year);
+  hienThang.textContent = `Tháng ${month}`;
+  hienNgay.textContent = String(day);
+  hienThu.textContent = thu;
+  ketQua.setAttribute("aria-label", `${thu}, ngày ${day} tháng ${month} năm ${year}`);
+}
+
+function capNhatMacDinh() {
+  const now = new Date();
+  const today = new Date(0);
+  today.setFullYear(now.getFullYear(), now.getMonth(), now.getDate());
+  today.setHours(12, 0, 0, 0);
+
+  inputNgay.value = String(today.getDate());
+  inputThang.value = String(today.getMonth() + 1);
+  inputNam.value = String(today.getFullYear());
+  loiChao.textContent = layLoiChao(now.getHours());
+  hienThiToLich(today);
+}
+
+function xuLyTraCuu(event) {
+  event.preventDefault();
+
+  const day = parseSoNguyenDuong(inputNgay.value);
+  const month = parseSoNguyenDuong(inputThang.value);
+  const year = parseSoNguyenDuong(inputNam.value);
+
+  const invalidFields = [];
+  if (day === null || day < 1 || day > 31) {
+    invalidFields.push(inputNgay);
+  }
+  if (month === null || month < 1 || month > 12) {
+    invalidFields.push(inputThang);
+  }
+  if (year === null || year < 1 || year > 9999) {
+    invalidFields.push(inputNam);
+  }
+
+  if (invalidFields.length > 0) {
+    hienLoi(
+      "Vui lòng nhập số nguyên hợp lệ: Ngày (1–31), Tháng (1–12), Năm (1–9999).",
+      invalidFields
+    );
+    return;
+  }
+
+  const targetDate = new Date(0);
+  targetDate.setFullYear(year, month - 1, day);
+  targetDate.setHours(12, 0, 0, 0);
+
+  const isExactDate =
+    targetDate.getFullYear() === year &&
+    targetDate.getMonth() === month - 1 &&
+    targetDate.getDate() === day;
+
+  if (!isExactDate) {
+    const dayStr = String(day).padStart(2, "0");
+    const monthStr = String(month).padStart(2, "0");
+    if (month === 2 && day === 29 && !isLeapYear(year)) {
+      hienLoi(
+        `Ngày ${dayStr}/${monthStr}/${year} không tồn tại (năm ${year} không phải năm nhuận).`,
+        [inputNgay, inputNam]
       );
       return;
     }
+    hienLoi(`Ngày ${dayStr}/${monthStr}/${year} không hợp lệ trên lịch dương.`, [inputNgay]);
+    return;
+  }
 
-    renderCalendar(selectedDate);
-  });
+  xoaLoi();
+  hienThiToLich(targetDate);
+  loiChao.textContent = layLoiChao(new Date().getHours());
 }
+
+form.addEventListener("submit", xuLyTraCuu);
+capNhatMacDinh();
