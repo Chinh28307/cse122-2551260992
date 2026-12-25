@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bài 24: Bảng giá khoá học 3 gói (Starter, Pro, Team) bằng CSS Grid thuần, Flexbox căn đều nút đáy và kỹ thuật làm nổi bật gói phổ biến."
+    />
+    <meta name="theme-color" content="#eef2f7" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Crect x='6' y='10' width='6' height='14' rx='1.5' fill='%23eef2ff'/%3E%3Crect x='13' y='6' width='6' height='18' rx='1.5' fill='%23ffffff'/%3E%3Crect x='20' y='10' width='6' height='14' rx='1.5' fill='%23eef2ff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 24 — Bảng giá khoá học</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#bang-gia">Chuyển đến bảng giá</a>
+
+    <main id="bang-gia" class="pricing-section" aria-labelledby="tieu-de-bang-gia">
+      <div class="container">
+        <header class="section-header">
+          <h1 id="tieu-de-bang-gia" class="section-title">Bảng giá khoá học</h1>
+          <p class="section-subtitle">
+            Chọn gói phù hợp — hiệu ứng chuyển động và làm nổi bật gói phổ biến.
+          </p>
+        </header>
+
+        <div class="plans">
+          <!-- Gói 1: Starter -->
+          <article class="plan" aria-labelledby="goi-starter">
+            <span class="tag">CƠ BẢN</span>
+            <h2 id="goi-starter" class="plan-name">Starter</h2>
+            <div class="price">0 <span>đ</span></div>
+            <ul class="features">
+              <li>12 bài HTML/CSS</li>
+              <li>Video hướng dẫn</li>
+              <li>Hỗ trợ qua email</li>
+            </ul>
+            <button type="button" class="btn">Bắt đầu</button>
+          </article>
+
+          <!-- Gói 2: Pro (Nổi bật) -->
+          <article class="plan hot" aria-labelledby="goi-pro">
+            <span class="tag">PHỔ BIẾN NHẤT</span>
+            <h2 id="goi-pro" class="plan-name">Pro</h2>
+            <div class="price">499 <span>k/tháng</span></div>
+            <ul class="features">
+              <li>30 bài HTML/CSS/JS</li>
+              <li>Bootstrap 6</li>
+              <li>Chấm bài + phản hồi</li>
+              <li>Hỗ trợ 1-1</li>
+            </ul>
+            <button type="button" class="btn btn-hot">Đăng ký ngay</button>
+          </article>
+
+          <!-- Gói 3: Team -->
+          <article class="plan" aria-labelledby="goi-team">
+            <span class="tag">NÂNG CAO</span>
+            <h2 id="goi-team" class="plan-name">Team</h2>
+            <div class="price">1.2 <span>tr/tháng</span></div>
+            <ul class="features">
+              <li>Mọi quyền lợi gói Pro</li>
+              <li>Dự án nhóm</li>
+              <li>Mentor riêng</li>
+            </ul>
+            <button type="button" class="btn">Liên hệ</button>
+          </article>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
