@@ -1,0 +1,19 @@
+{
+  "name": "ex12",
+  "version": "1.0.0",
+  "description": "Ứng dụng In lịch tờ theo Ngày - Tháng - Năm sử dụng Date, Intl.DateTimeFormat và xử lý sự kiện submit biểu mẫu",
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "date",
+    "intl-datetimeformat",
+    "calendar",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "private": true,
+  "scripts": {
+    "serve": "npx serve ."
+  }
+}
