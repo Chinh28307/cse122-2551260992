@@ -15,9 +15,7 @@ cd cse122-2551260992
 
 Mở thư mục bài tập cần xem bằng VS Code và chạy `index.html` qua **Live Server** (cần server cục bộ cho các bài sử dụng ES Module).
 
-## Danh mục bài tập (21 bài)
-
-### Bài 01 – Bài 12
+## Danh mục bài tập (30 bài)
 
 | Bài | Liên kết | Nội dung |
 | --- | --- | --- |
@@ -33,19 +31,18 @@ Mở thư mục bài tập cần xem bằng VS Code và chạy `index.html` qua 
 | Bài 10 | [ex10](./ex10/) | HTML5 Form |
 | Bài 11 | [ex11](./ex11/) | Thư viện ảnh Việt Nam |
 | Bài 12 | [ex12](./ex12/README.md) | In lịch tờ theo Ngày – Tháng – Năm (HTML5, CSS3, JS `Date`, `Intl.DateTimeFormat`) |
-
-### Bài 18 – Bài 20
-
-| Bài | Liên kết | Nội dung |
-| --- | --- | --- |
+| Bài 13 | [ex13](./ex13/README.md) | Đồng hồ số điện tử thời gian thực (`setInterval`) |
+| Bài 14 | [ex14](./ex14/README.md) | Trang chuyên đề “6 Kỳ quan thiên nhiên Việt Nam” |
+| Bài 15 | [ex15](./ex15/README.md) | Ứng dụng Máy tính bỏ túi đơn giản (Calculator) |
+| Bài 16 | [ex16](./ex16/README.md) | Ứng dụng Quản lý danh sách việc cần làm (To-do List) |
+| Bài 17 | [ex17](./ex17/README.md) | Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation) |
 | Bài 18 | [ex18](./ex18/) | Bông Điên Điển |
 | Bài 19 | [ex19](./ex19/) | Mũi Né |
 | Bài 20 | [ex20](./ex20/README.md) | Phòng thí nghiệm hiệu ứng ảnh (CSS3 & SVG Filter) |
-
-### Bài 25 – Bài 30
-
-| Bài | Liên kết | Nội dung |
-| --- | --- | --- |
+| Bài 21 | [ex21](./ex21/README.md) | Bố cục cổng thông tin 4 vùng với CSS Grid Areas |
+| Bài 22 | [ex22](./ex22/README.md) | Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS |
+| Bài 23 | [ex23](./ex23/README.md) | Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom |
+| Bài 24 | [ex24](./ex24/README.md) | Bảng giá dịch vụ 3 gói (Starter, Pro, Team) với HTML5 & CSS3 |
 | Bài 25 | [ex25](./ex25/README.md) | Khám phá Việt Nam \| CSE.TLU Travel |
 | Bài 26 | [ex26](./ex26/README.md) | Đăng ký Câu lạc bộ Lập trình Web \| CSE.TLU |
 | Bài 27 | [ex27](./ex27/README.md) | Danh lam thắng cảnh \| Bài 27 Bootstrap 6 |
