@@ -1,0 +1,25 @@
+{
+  "name": "ex24",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table) bằng CSS Grid thuần, Flexbox và hiệu ứng nổi bật gói Pro.",
+  "scripts": {
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "css-grid",
+    "flexbox",
+    "pricing-table",
+    "responsive",
+    "pure-css",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex24"
+  }
+}
