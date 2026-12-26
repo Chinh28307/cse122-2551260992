@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bài 16: Ứng dụng quản lý danh sách việc cần làm (To-do List) dùng mảng trạng thái, thao tác DOM và bộ đếm tự động bằng JavaScript thuần."
+    />
+    <meta name="theme-color" content="#6d28d9" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d28d9'/%3E%3Crect x='7' y='9' width='6' height='6' rx='1.5' fill='%23ffffff'/%3E%3Crect x='16' y='11' width='9' height='2.5' rx='1' fill='%23ffffff'/%3E%3Crect x='7' y='18' width='6' height='6' rx='1.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Crect x='16' y='20' width='9' height='2.5' rx='1' fill='%23ede9fe'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 16 — Danh sách việc cần làm (To-do List)</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#ung-dung">Chuyển đến danh sách việc cần làm</a>
+
+    <main class="khung-trang">
+      <article id="ung-dung" class="ung-dung" aria-labelledby="tieu-de-ung-dung">
+        <header class="dau-trang">
+          <h1 id="tieu-de-ung-dung" class="tieu-de-ung-dung">
+            Danh sách việc cần làm
+          </h1>
+          <p class="mo-ta-ung-dung">
+            Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.
+          </p>
+        </header>
+
+        <form class="thanh-nhap" autocomplete="off" novalidate>
+          <label class="sr-only" for="o-nhap-viec">Nhập tên công việc mới</label>
+          <input
+            id="o-nhap-viec"
+            class="o-nhap"
+            type="text"
+            name="taskTitle"
+            maxlength="120"
+            placeholder="Hoàn thành bài tập Lập trình Web"
+          />
+          <button type="submit" class="nut-them">Thêm</button>
+        </form>
+
+        <p class="thong-bao-loi" role="alert" aria-live="polite" hidden></p>
+
+        <ul class="danh-sach" aria-label="Các công việc cần làm"></ul>
+
+        <footer class="chan-trang" aria-live="polite">
+          Còn 0 việc chưa hoàn thành
+        </footer>
+      </article>
+
+      <noscript>
+        <p class="thong-bao-js">
+          Vui lòng bật JavaScript trên trình duyệt để thêm, đánh dấu hoàn thành
+          và xoá công việc.
+        </p>
+      </noscript>
+    </main>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
