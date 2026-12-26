@@ -1,0 +1,26 @@
+{
+  "name": "ex22",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables (:root, body.toi), nút gạt Toggle Switch và hiệu ứng transition mượt bằng JavaScript.",
+  "scripts": {
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "css-variables",
+    "custom-properties",
+    "dark-mode",
+    "light-mode",
+    "toggle-switch",
+    "javascript",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex22"
+  }
+}
