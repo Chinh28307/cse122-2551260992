@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bài 17: Biểu mẫu đăng ký tài khoản kiểm tra dữ liệu phía trình duyệt (Form Validation) bằng JavaScript thuần."
+    />
+    <meta name="theme-color" content="#c2410c" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bài 17 — Đăng ký tài khoản (Form Validation)</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#form-dang-ky">Chuyển đến biểu mẫu đăng ký</a>
+
+    <main class="khung-trang">
+      <form
+        id="form-dang-ky"
+        class="the-dk"
+        novalidate
+        aria-labelledby="tieu-de-dk"
+      >
+        <header class="dau-bieu-mau">
+          <h1 id="tieu-de-dk" class="tieu-de-dk">Đăng ký tài khoản</h1>
+          <p class="mo-ta-dk">
+            Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.
+          </p>
+        </header>
+
+        <div class="nhom-truong">
+          <label class="nhan-truong" for="ho-ten">Họ và tên</label>
+          <input
+            id="ho-ten"
+            class="o-nhap"
+            type="text"
+            name="fullName"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Nguyễn Văn An"
+            aria-describedby="tb-ho-ten"
+            aria-invalid="false"
+          />
+          <div id="tb-ho-ten" class="tb" aria-live="polite"></div>
+        </div>
+
+        <div class="nhom-truong">
+          <label class="nhan-truong" for="email">Email</label>
+          <input
+            id="email"
+            class="o-nhap"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="an.nv@tlu.edu.vn"
+            aria-describedby="tb-email"
+            aria-invalid="false"
+          />
+          <div id="tb-email" class="tb" aria-live="polite"></div>
+        </div>
+
+        <div class="nhom-truong">
+          <label class="nhan-truong" for="mat-khau">Mật khẩu</label>
+          <input
+            id="mat-khau"
+            class="o-nhap"
+            type="password"
+            name="password"
+            autocomplete="new-password"
+            maxlength="128"
+            placeholder="Tối thiểu 6 ký tự"
+            aria-describedby="tb-mat-khau"
+            aria-invalid="false"
+          />
+          <div id="tb-mat-khau" class="tb" aria-live="polite"></div>
+        </div>
+
+        <div class="nhom-truong">
+          <label class="nhan-truong" for="xac-nhan-mat-khau">
+            Xác nhận mật khẩu
+          </label>
+          <input
+            id="xac-nhan-mat-khau"
+            class="o-nhap"
+            type="password"
+            name="confirmPassword"
+            autocomplete="new-password"
+            maxlength="128"
+            placeholder="Nhập lại mật khẩu"
+            aria-describedby="tb-xac-nhan-mat-khau"
+            aria-invalid="false"
+          />
+          <div id="tb-xac-nhan-mat-khau" class="tb" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="nut-dk">Đăng ký</button>
+
+        <div
+          id="thong-bao-tong"
+          class="thong-bao-tong"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+      </form>
+
+      <noscript>
+        <p class="thong-bao-js">
+          Vui lòng bật JavaScript trên trình duyệt để kiểm tra hợp lệ dữ liệu
+          biểu mẫu đăng ký.
+        </p>
+      </noscript>
+    </main>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
