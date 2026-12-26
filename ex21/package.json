@@ -1,0 +1,25 @@
+{
+  "name": "ex21",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 21: Bố cục cổng thông tin 4 vùng với CSS Grid Areas (banner, menu, main, qc), thay thế thẻ frameset và hỗ trợ responsive trên di động.",
+  "scripts": {
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "css-grid",
+    "grid-template-areas",
+    "flexbox",
+    "responsive",
+    "portal-layout",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex21"
+  }
+}
