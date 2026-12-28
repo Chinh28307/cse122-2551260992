@@ -36,8 +36,9 @@ ex23/
 
 ## 3. Cài đặt
 
+
 ```bash
-git clone [https://github.com/Chinh28307/cse122-2551260992.git](https://github.com/Chinh28307/cse122-2551260992.git)
+git clone https://github.com/Chinh28307/cse122-2551260992.git
 cd cse122-2551260992/ex23
 ```
 
