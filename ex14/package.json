@@ -1,0 +1,25 @@
+{
+  "name": "ex14",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 14: Trang chuyên đề 6 Kỳ quan thiên nhiên Việt Nam kết xuất từ mảng dữ liệu đối tượng JavaScript trên lưới CSS Grid 3 cột.",
+  "scripts": {
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "css-grid",
+    "javascript",
+    "dom-rendering",
+    "vietnam-wonders",
+    "responsive",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex14"
+  }
+}
