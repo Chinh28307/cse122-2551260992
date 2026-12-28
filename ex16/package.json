@@ -1,0 +1,25 @@
+{
+  "name": "ex16",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 16: Ứng dụng quản lý danh sách việc cần làm (To-do List) dùng mảng trạng thái, thao tác DOM an toàn và bộ đếm tự động.",
+  "scripts": {
+    "serve": "npx serve .",
+    "test": "node tests/todo.test.js"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "dom",
+    "todo-list",
+    "unit-tests",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex16"
+  }
+}
