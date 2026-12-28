@@ -1,0 +1,25 @@
+{
+  "name": "ex17",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 17: Biểu mẫu đăng ký tài khoản kiểm tra dữ liệu phía trình duyệt (Form Validation) bằng JavaScript thuần.",
+  "scripts": {
+    "serve": "npx serve .",
+    "test": "node tests/validation.test.js"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "form-validation",
+    "regex",
+    "unit-tests",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex17"
+  }
+}
