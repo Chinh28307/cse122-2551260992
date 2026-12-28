@@ -1,0 +1,25 @@
+{
+  "name": "ex13",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 13: Đồng hồ số điện tử thời gian thực (hh:mm:ss) dùng ảnh LED GIF, setInterval và lời chào theo giờ hệ thống.",
+  "scripts": {
+    "serve": "npx serve .",
+    "test": "node tests/clock.test.js"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "setinterval",
+    "digital-clock",
+    "unit-tests",
+    "cse122"
+  ],
+  "author": "Vũ Ngọc Chinh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chinh28307/cse122-2551260992.git",
+    "directory": "ex13"
+  }
+}
